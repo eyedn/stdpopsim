@@ -1,0 +1,73 @@
+Generation time (years),25,Years per generation
+Mutation rate (per bp per gen.),2.36e-8,Per-base mutation rate
+Time (gen. ago),5920,African ancestral size change forward in time
+Time (gen. ago),2040,European split from the African population
+Time (gen. ago),920,End of the European bottleneck
+Time (gen. ago),204.6,Onset of recent accelerated growth in AFR and EUR
+Effective population size,7310,Ancestral AFR before 5920 generations ago
+Effective population size,14474,AFR from 5920 to 204.6 generations ago
+Effective population size,432124.5844,Present-day AFR (calculated from exponential growth)
+Effective population size,1861,EUR during the bottleneck
+Effective population size,1032,EUR at the end of the bottleneck
+Effective population size,9279.2123,EUR at 204.6 generations ago (calculated from exponential growth)
+Effective population size,501436.3435,Present-day EUR (calculated from exponential growth)
+Growth rate (per gen.),0.0166,AFR from 204.6 generations ago to the present
+Growth rate (per gen.),0.00307,EUR from 920 to 204.6 generations ago
+Growth rate (per gen.),0.0195,EUR from 204.6 generations ago to the present
+Migration rate (per gen.),0.00015,Symmetric AFR–EUR migration from 2040 to 920 generations ago
+Migration rate (per gen.),0.000025,Symmetric AFR–EUR migration from 920 generations ago to the present
+Growth rate (per gen.),0.023175,ADX from 5 generations ago to the present
+Effective population size,493.7874,ADX_G1 from 14 to 13 generations ago
+Effective population size,5755.8703,ADX_G2 from 13 to 12 generations ago
+Effective population size,15296.0328,ADX_G3 from 12 to 11 generations ago
+Effective population size,58666.1031,ADX_G4 from 11 to 10 generations ago
+Effective population size,146967.1421,ADX_G5 from 10 to 9 generations ago
+Effective population size,260312.8139,ADX_G6 from 9 to 8 generations ago
+Effective population size,436921.0291,ADX_G7 from 8 to 7 generations ago
+Effective population size,447164.9165,ADX_G8 from 7 to 6 generations ago (calculated from exponential growth)
+Effective population size,457648.9783,ADX_G9 from 6 to 5 generations ago (calculated from exponential growth)
+Effective population size,468378.8455,ADX at 5 generations ago (calculated from exponential growth)
+Effective population size,479360.2811,ADX at 4 generations ago (calculated from exponential growth)
+Effective population size,490599.1834,ADX at 3 generations ago (calculated from exponential growth)
+Effective population size,502101.5888,ADX at 2 generations ago (calculated from exponential growth)
+Effective population size,513873.6753,ADX at 1 generation ago (calculated from exponential growth)
+Effective population size,525921.7657,Present-day ADX (calculated from exponential growth)
+Admixture time (gen. ago),14,Formation of ADX_G1
+Admixture proportion,0.850000,AFR contribution to ADX_G1
+Admixture proportion,0.150000,EUR contribution to ADX_G1
+Admixture time (gen. ago),13,Formation of ADX_G2
+Admixture proportion,0.904820,AFR contribution to ADX_G2
+Admixture proportion,0.080000,EUR contribution to ADX_G2
+Admixture proportion,0.015180,ADX_G1 contribution to ADX_G2
+Admixture time (gen. ago),12,Formation of ADX_G3
+Admixture proportion,0.791384,AFR contribution to ADX_G3
+Admixture proportion,0.080000,EUR contribution to ADX_G3
+Admixture proportion,0.128616,ADX_G2 contribution to ADX_G3
+Admixture time (gen. ago),11,Formation of ADX_G4
+Admixture proportion,0.786692,AFR contribution to ADX_G4
+Admixture proportion,0.080000,EUR contribution to ADX_G4
+Admixture proportion,0.133308,ADX_G3 contribution to ADX_G4
+Admixture time (gen. ago),10,Formation of ADX_G5
+Admixture proportion,0.719992,AFR contribution to ADX_G5
+Admixture proportion,0.080000,EUR contribution to ADX_G5
+Admixture proportion,0.200008,ADX_G4 contribution to ADX_G5
+Admixture time (gen. ago),9,Formation of ADX_G6
+Admixture proportion,0.494960,AFR contribution to ADX_G6
+Admixture proportion,0.080000,EUR contribution to ADX_G6
+Admixture proportion,0.425040,ADX_G5 contribution to ADX_G6
+Admixture time (gen. ago),8,Formation of ADX_G7
+Admixture proportion,0.130456,AFR contribution to ADX_G7
+Admixture proportion,0.080000,EUR contribution to ADX_G7
+Admixture proportion,0.789544,ADX_G6 contribution to ADX_G7
+Admixture time (gen. ago),7,Formation of ADX_G8
+Admixture proportion,0.060000,AFR contribution to ADX_G8
+Admixture proportion,0.030000,EUR contribution to ADX_G8
+Admixture proportion,0.910000,ADX_G7 contribution to ADX_G8
+Admixture time (gen. ago),6,Formation of ADX_G9
+Admixture proportion,0.060000,AFR contribution to ADX_G9
+Admixture proportion,0.030000,EUR contribution to ADX_G9
+Admixture proportion,0.910000,ADX_G8 contribution to ADX_G9
+Admixture time (gen. ago),5,Formation of ADX
+Admixture proportion,0.060000,AFR contribution to ADX
+Admixture proportion,0.030000,EUR contribution to ADX
+Admixture proportion,0.910000,ADX_G9 contribution to ADX

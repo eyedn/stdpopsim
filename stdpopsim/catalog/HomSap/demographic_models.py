@@ -1957,3 +1957,157 @@ def _ancient_europe():
 
 
 _species.add_demographic_model(_ancient_europe())
+
+
+def _african_american_admixture():
+    generation_time = 25
+    t_af = 148000 / generation_time
+    t_ooa = 51000 / generation_time
+    t_eu0 = 23000 / generation_time
+    t_eg = 5115 / generation_time
+    n_a, n_af1, n_b, n_eu0 = 7310, 14474, 1861, 1032
+    r_af, r_eu, r_eu0 = 0.0166, 0.0195, 0.00307
+    m_af_b, m_af_eu = 15e-5, 2.5e-5
+    n_af = n_af1 * math.exp(r_af * t_eg)
+    n_eu1 = n_eu0 * math.exp(r_eu0 * (t_eu0 - t_eg))
+    n_eu = n_eu1 * math.exp(r_eu * t_eg)
+
+    demography = msprime.Demography()
+    demography.add_population(
+        name="AFR",
+        description="African source population",
+        initial_size=n_af,
+        growth_rate=r_af,
+        default_sampling_time=0,
+        initially_active=True,
+    )
+    demography.add_population(
+        name="EUR",
+        description="European source population",
+        initial_size=n_eu,
+        growth_rate=r_eu,
+        default_sampling_time=0,
+    )
+    demography.add_population(
+        name="ADX",
+        description="Present-day African American admixed population",
+        initial_size=525921.7657,
+        growth_rate=0.023175,
+        default_sampling_time=0,
+    )
+
+    # Contributions are ordered from the present back to the founding pulse.
+    # Each row gives the event time and proportions from AFR, EUR, and the
+    # preceding admixed generation. The founding pulse has no admixed source.
+    pulses = [
+        (5, [0.06, 0.03, 0.91]),
+        (6, [0.06, 0.03, 0.91]),
+        (7, [0.06, 0.03, 0.91]),
+        (8, [0.130456, 0.08, 0.789544]),
+        (9, [0.494960, 0.08, 0.425040]),
+        (10, [0.719992, 0.08, 0.200008]),
+        (11, [0.786692, 0.08, 0.133308]),
+        (12, [0.791384, 0.08, 0.128616]),
+        (13, [0.904820, 0.08, 0.015180]),
+        (14, [0.85, 0.15]),
+    ]
+    # Sizes for ADX_G1 through ADX_G9 in forward time.
+    historical_sizes = [
+        493.7874,
+        5755.8703,
+        15296.0328,
+        58666.1031,
+        146967.1421,
+        260312.8139,
+        436921.0291,
+        447164.9165,
+        457648.9783,
+    ]
+    historical_populations = []
+    for generation, size in enumerate(historical_sizes, start=1):
+        name = f"ADX_G{generation}"
+        demography.add_population(
+            name=name,
+            description=f"Admixed population in generation {generation}",
+            initial_size=size,
+            initially_active=False,
+        )
+        historical_populations.append(name)
+
+    admixed_populations = ["ADX", *reversed(historical_populations)]
+    for index, (time, proportions) in enumerate(pulses):
+        sources = ["AFR", "EUR", *admixed_populations[index + 1 : index + 2]]
+        demography.add_admixture(
+            time=time,
+            derived=admixed_populations[index],
+            ancestral=sources,
+            proportions=proportions,
+        )
+
+    # African and European population history from Tennessen and Fu.
+    demography.set_symmetric_migration_rate(["AFR", "EUR"], m_af_eu)
+    demography.add_population_parameters_change(
+        time=t_eg, population="EUR", initial_size=n_eu1, growth_rate=r_eu0
+    )
+    demography.add_population_parameters_change(
+        time=t_eg, population="AFR", initial_size=n_af1, growth_rate=0
+    )
+    demography.add_symmetric_migration_rate_change(
+        time=t_eu0, populations=["AFR", "EUR"], rate=m_af_b
+    )
+    demography.add_population_parameters_change(
+        time=t_eu0, population="EUR", initial_size=n_b, growth_rate=0
+    )
+    demography.add_population_split(time=t_ooa, derived=["EUR"], ancestral="AFR")
+    demography.add_population_parameters_change(
+        time=t_af, population="AFR", initial_size=n_a
+    )
+    demography.sort_events()
+
+    model = stdpopsim.DemographicModel(
+        id="AfricanAmericanAdmixture_3K26",
+        description="African American admixture",
+        long_description=(
+            "This model describes fifteen generations of African American "
+            "population history from 1625 to 2000. Karatas and Mooney adapted "
+            "the Tennessen and Fu two-population out-of-Africa model "
+            "implemented in stdpopsim as OutOfAfrica_2T12. The founding "
+            "admixture event occurred 14 generations ago, with 85% African "
+            "(AFR) and 15% European (EUR) contributions. Over the next nine "
+            "generations, contributions from AFR, EUR, and the preceding "
+            "admixed generation (ADX) varied according to genealogical "
+            "estimates. Historical records of forced migration and births "
+            "informed early ADX effective sizes. Under the Tennessen-consistent "
+            "(T.C.) trajectory, ADX grows exponentially in recent generations "
+            "and reaches a present-day effective size of approximately "
+            "526,000. In the manuscript workflow, simulations used msprime "
+            "with the discrete-time Wright–Fisher (DTWF) model and the "
+            "HapMap II genetic map (HapMapII_GRCh38), and tspop extracted "
+            "true local ancestry from the resulting tree sequences using "
+            "census nodes recorded by msprime."
+        ),
+        model=demography,
+        generation_time=generation_time,
+        mutation_rate=2.36e-8,
+        citations=[
+            stdpopsim.Citation(
+                author="Karatas and Mooney",
+                year=2026,
+                doi="https://doi.org/10.64898/2026.12.10.773088",
+                reasons={stdpopsim.CiteReason.DEM_MODEL},
+            ),
+            _tennessen_et_al,
+            stdpopsim.Citation(
+                author="Fu et al.",
+                year=2013,
+                doi="https://doi.org/10.1038/nature11690",
+                reasons={stdpopsim.CiteReason.DEM_MODEL},
+            ),
+        ],
+    )
+    for name in historical_populations:
+        model.model[name].allow_samples = False
+    return model
+
+
+_species.add_demographic_model(_african_american_admixture())
